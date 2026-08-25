@@ -132,3 +132,59 @@ export interface ChatMessage {
   };
   timestamp: number;
 }
+
+export type WritingTone = 'casual' | 'business' | 'academic' | 'creative';
+
+export interface WritingCorrection {
+  original: string;
+  corrected: string;
+  explanationTh: string;
+  type: 'grammar' | 'spelling' | 'punctuation' | 'word-choice' | 'tone';
+}
+
+export interface VocabUpgrade {
+  originalWord: string;
+  betterAlternatives: string[];
+  reasonTh: string;
+}
+
+export interface WritingEvaluationResult {
+  overallScore: number; // 0 - 100
+  cefrLevel: CEFRLevel | 'C2';
+  rubric: {
+    grammar: number; // 0 - 100
+    vocabulary: number; // 0 - 100
+    clarity: number; // 0 - 100
+    toneMatch: number; // 0 - 100
+  };
+  summaryTh: string;
+  improvedText: string;
+  corrections: WritingCorrection[];
+  vocabSuggestions: VocabUpgrade[];
+  strengthsTh: string[];
+  improvementsTh: string[];
+}
+
+export interface WritingPrompt {
+  id: string;
+  title: string;
+  titleTh: string;
+  category: Category;
+  tone: WritingTone;
+  level: CEFRLevel;
+  prompt: string;
+  promptTh: string;
+  suggestedWordCount: string;
+  sampleAnswer?: string;
+  keywords: string[];
+}
+
+export interface WritingSubmission {
+  id: string;
+  promptTitle?: string;
+  tone: WritingTone;
+  originalText: string;
+  evaluation: WritingEvaluationResult;
+  timestamp: number;
+}
+

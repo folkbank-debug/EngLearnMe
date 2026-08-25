@@ -6,6 +6,7 @@ import {
   Layers, 
   HelpCircle, 
   BotMessageSquare, 
+  PenTool,
   BookOpen, 
   Trophy
 } from 'lucide-react';
@@ -32,11 +33,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => 
       badge: 'Hot'
     },
     {
-      id: 'quiz',
-      label: 'ประลองควิซ & ไวยากรณ์',
-      sublabel: 'Quiz Arena',
-      icon: HelpCircle,
-      badge: null
+      id: 'writing',
+      label: 'ตรวจการเขียน Writing Lab',
+      sublabel: 'AI Essay & Grammar',
+      icon: PenTool,
+      badge: 'New AI'
     },
     {
       id: 'ai-tutor',
@@ -44,6 +45,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => 
       sublabel: 'AI Roleplay & Voice',
       icon: BotMessageSquare,
       badge: 'AI Powered'
+    },
+    {
+      id: 'quiz',
+      label: 'ประลองควิซ & ไวยากรณ์',
+      sublabel: 'Quiz Arena',
+      icon: HelpCircle,
+      badge: null
     },
     {
       id: 'reader',

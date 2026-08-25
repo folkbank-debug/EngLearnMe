@@ -6,30 +6,39 @@
 
 ## ✨ ฟีเจอร์หลัก (Core Features)
 
-1. 🗂️ **Vocabulary Vault (Flashcards & SRS)**:
+1. 🗂️ **Vocabulary Vault (Flashcards & SRS & Export/Import)**:
    - การ์ดคำศัพท์ 3D Flip พร้อมคำอ่าน IPA, ชนิดคำ, ตัวอย่างประโยค และคำแปลไทย
    - เสียงอ่านออกเสียงสำเนียงเจ้าของภาษา (Native Audio) ผ่าน Web Speech API
    - ระบบ Spaced Repetition (SRS) สำหรับจัดระดับความจำ (ลืมแล้ว / ยาก / จำได้ / แม่นมาก)
    - ค้นหา กรองตามหมวดหมู่ (Daily, Business, Travel, Academic, Tech, Idioms) และระดับ (A1-C1)
    - เพิ่มคำศัพท์ของตนเองได้พร้อมคำนวณ XP
+   - **ระบบส่งออกและนำเข้า (Export & Import):** สำรองข้อมูลคลังคำศัพท์เป็นไฟล์ JSON หรือ CSV (Excel) และนำเข้าคำศัพท์จากไฟล์ภายนอกพร้อมระบบคัดกรองคำซ้ำอัตโนมัติ
 
-2. 🤖 **AI Speaking & Roleplay Partner (AI Tutor)**:
+2. ✍️ **AI Writing Lab & Essay Checker (ห้องตรวจการเขียนอัจฉริยะ)**:
+   - ตัวเลือกหัวข้อฝึกเขียน (Writing Prompts) เช่น Business Email, IELTS Essay Task 2, Story Sharing หรือเขียนหัวข้ออิสระ (Free Writing)
+   - ปรับระดับและโทนภาษาได้ 4 สไตล์ (Casual, Business, Academic, Creative)
+   - ระบบประเมินคะแนน CEFR (A1-C2) พร้อม Rubric Breakdown 4 ด้าน (Grammar, Vocabulary, Clarity, Tone Match)
+   - ข้อความเวอร์ชันขัดเกลาสำนวน (Polished Version) พร้อมระบบอ่านออกเสียง TTS และปุ่มคลิกคัดลอก
+   - ชี้จุดผิดและอธิบายไวยากรณ์ภาษาไทยแบบละเอียด (Diff Corrections)
+   - แนะนำคำศัพท์ระดับสูง (Vocabulary Upgrades) เพื่อยกระดับงานเขียนสู่ระดับ Professional
+
+3. 🤖 **AI Speaking & Roleplay Partner (AI Tutor)**:
    - จำลองบทสนทนาสถานการณ์จริง: สั่งกาแฟที่คาเฟ่, เช็คอินโรงแรม, สัมภาษณ์งาน, ถามทาง
    - สนทนาด้วยเสียง (Microphone Speech-to-Text) หรือพิมพ์ข้อความ
    - ระบบตรวจจับและให้คำแนะนำไวยากรณ์ (Grammar Feedback) และเสนอสำนวนธรรมชาติ (Native Expression Hints)
    - เชื่อมต่อกับ Google Gemini 2.5 Flash API พร้อมระบบจำลองอัจฉริยะ (Smart Fallback Simulation)
 
-3. 🎯 **Quiz Arena (ประลองควิซ & ไวยากรณ์)**:
+4. 🎯 **Quiz Arena (ประลองควิซ & ไวยากรณ์)**:
    - แบบทดสอบหลากหลายรูปแบบ: Multiple Choice, เติมคำในช่องว่าง, เรียงประโยค (Sentence Reorder), ฟังและสะกดคำ
    - เฉลยและคำอธิบายไวยากรณ์ภาษาไทยอย่างละเอียดทันทีหลังตรวจคำตอบ
    - ระบบคำใบ้ (Hint) และอนิเมชันฉลองชัยชนะด้วย Confetti
 
-4. 📖 **Graded Story Reader (เรื่องสั้นฝึกอ่าน)**:
+5. 📖 **Graded Story Reader (เรื่องสั้นฝึกอ่าน)**:
    - คลังเรื่องสั้นพร้อมแถบคำศัพท์สำคัญ
    - อ่านทีละประโยคพร้อมคลิกฟังเสียง และกดเปิดคำแปลภาษาไทยเทียบเคียง
    - แบบทดสอบวัดความเข้าใจเนื้อเรื่อง (Comprehension Check) พร้อมรับโบนัส XP
 
-5. 🏆 **Gamification & Habit Building**:
+6. 🏆 **Gamification & Habit Building**:
    - ระบบนับวัน Streak ต่อเนื่อง (Daily Streak Counter)
    - การเก็บ XP, การเลื่อนระดับ Level, และการปลดล็อกเหรียญรางวัล (Badges Collection)
    - ภารกิจประจำวัน (Daily Quests) เพื่อสร้างวินัยในการเรียนรู้

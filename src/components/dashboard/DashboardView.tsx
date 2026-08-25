@@ -7,6 +7,7 @@ import {
   Layers, 
   HelpCircle, 
   BotMessageSquare, 
+  PenTool,
   BookOpen, 
   Volume2, 
   ArrowRight,
@@ -92,7 +93,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
           {/* Card 1: Flashcards */}
           <div 
             onClick={() => setActiveTab('vocab')}
@@ -102,10 +103,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <Layers className="w-6 h-6" />
             </div>
             <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base mb-1">
-              ทบทวนคำศัพท์ Flashcards
+              คำศัพท์ Flashcards
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">
-              ฝึกจำศัพท์ระบบ Spaced Repetition พร้อมเสียงอ่านและตัวอย่างประโยค
+              ฝึกจำศัพท์ Spaced Repetition พร้อมส่งออก/นำเข้าคลังคำศัพท์
             </p>
             <div className="flex items-center text-xs font-bold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform">
               <span>เริ่มท่องศัพท์</span>
@@ -113,7 +114,32 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
           </div>
 
-          {/* Card 2: AI Tutor */}
+          {/* Card 2: AI Writing Lab */}
+          <div 
+            onClick={() => setActiveTab('writing')}
+            className="group cursor-pointer rounded-2xl bg-white dark:bg-slate-800/90 p-5 border border-indigo-50 dark:border-slate-700/60 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-500/40 transition-all hover:-translate-y-1"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 to-indigo-600 text-white flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-sm">
+              <PenTool className="w-6 h-6" />
+            </div>
+            <div className="flex items-center gap-1.5 mb-1">
+              <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base">
+                ตรวจการเขียน AI
+              </h3>
+              <span className="text-[10px] bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300 font-bold px-1.5 py-0.5 rounded-sm">
+                New
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">
+              ประเมิน CEFR, ตรวจแก้ไวยากรณ์, แนะนำคำศัพท์ และปรับโทนภาษา
+            </p>
+            <div className="flex items-center text-xs font-bold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform">
+              <span>เริ่มตรวจการเขียน</span>
+              <ArrowRight className="w-4 h-4 ml-1" />
+            </div>
+          </div>
+
+          {/* Card 3: AI Tutor */}
           <div 
             onClick={() => setActiveTab('ai-tutor')}
             className="group cursor-pointer rounded-2xl bg-white dark:bg-slate-800/90 p-5 border border-indigo-50 dark:border-slate-700/60 shadow-sm hover:shadow-md hover:border-violet-200 dark:hover:border-violet-500/40 transition-all hover:-translate-y-1"
@@ -123,14 +149,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
             <div className="flex items-center gap-2 mb-1">
               <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base">
-                AI Speaking Partner
+                AI Speaking
               </h3>
               <span className="text-[10px] bg-violet-100 text-violet-700 dark:bg-violet-900/60 dark:text-violet-300 font-bold px-1.5 py-0.5 rounded-sm">
                 AI
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">
-              จำลองสถานการณ์สนทนา ฝึกพูด/พิมพ์ภาษาอังกฤษ พร้อมตรวจแกรมม่าทันที
+              จำลองบทสนทนาสถานการณ์จริง ฝึกพูดและรับคำแนะนำแกรมม่า
             </p>
             <div className="flex items-center text-xs font-bold text-violet-600 dark:text-violet-400 group-hover:translate-x-1 transition-transform">
               <span>เริ่มคุยกับ AI</span>
@@ -138,7 +164,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
           </div>
 
-          {/* Card 3: Quiz Arena */}
+          {/* Card 4: Quiz Arena */}
           <div 
             onClick={() => setActiveTab('quiz')}
             className="group cursor-pointer rounded-2xl bg-white dark:bg-slate-800/90 p-5 border border-indigo-50 dark:border-slate-700/60 shadow-sm hover:shadow-md hover:border-amber-200 dark:hover:border-amber-500/40 transition-all hover:-translate-y-1"
@@ -147,7 +173,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <HelpCircle className="w-6 h-6" />
             </div>
             <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base mb-1">
-              ประลองควิซ & ไวยากรณ์
+              ประลองควิซ
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">
               ทดสอบความแม่นยำ เติมคำ เรียงประโยค และการฟังเสียงสะกดคำ
@@ -158,7 +184,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
           </div>
 
-          {/* Card 4: Story Reader */}
+          {/* Card 5: Story Reader */}
           <div 
             onClick={() => setActiveTab('reader')}
             className="group cursor-pointer rounded-2xl bg-white dark:bg-slate-800/90 p-5 border border-indigo-50 dark:border-slate-700/60 shadow-sm hover:shadow-md hover:border-emerald-200 dark:hover:border-emerald-500/40 transition-all hover:-translate-y-1"
@@ -167,7 +193,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <BookOpen className="w-6 h-6" />
             </div>
             <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base mb-1">
-              เรื่องสั้นฝึกอ่าน Graded
+              เรื่องสั้นฝึกอ่าน
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">
               ฝึกอ่านบทความสั้น มีคำแปลและควิซทดสอบความเข้าใจเนื้อเรื่อง

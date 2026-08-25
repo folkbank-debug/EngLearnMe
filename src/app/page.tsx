@@ -5,6 +5,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { DashboardView } from '@/components/dashboard/DashboardView';
 import { FlashcardDeck } from '@/components/flashcards/FlashcardDeck';
+import { WritingLab } from '@/components/writing/WritingLab';
 import { QuizArena } from '@/components/quiz/QuizArena';
 import { AITutorChat } from '@/components/ai-tutor/AITutorChat';
 import { StoryReader } from '@/components/reader/StoryReader';
@@ -94,6 +95,13 @@ export default function Home() {
               onUpdateWordStatus={handleUpdateWordStatus}
               onAddXP={handleAddXP}
               onAddCustomWord={handleAddCustomWord}
+            />
+          )}
+
+          {activeTab === 'writing' && (
+            <WritingLab
+              onAddXP={handleAddXP}
+              onOpenSettings={() => setIsSettingsOpen(true)}
             />
           )}
 
