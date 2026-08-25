@@ -3,13 +3,11 @@
 import React from 'react';
 import { 
   Trophy, 
-  Flame, 
   CheckCircle2, 
   Lock, 
-  Sparkles, 
   Zap, 
-  Award,
-  Star
+  Award, 
+  Star 
 } from 'lucide-react';
 import { UserStats } from '@/types';
 import { INITIAL_ACHIEVEMENTS } from '@/data/achievementsData';

@@ -4,21 +4,16 @@ import React, { useState, useRef } from 'react';
 import { 
   Volume2, 
   RotateCw, 
-  Check, 
-  Sparkles, 
   Plus, 
   Search, 
-  Filter, 
-  Bookmark, 
   ChevronLeft, 
-  ChevronRight,
-  ListFilter,
-  CheckCircle2,
-  Download,
-  Upload,
-  FileSpreadsheet,
-  FileCode,
-  AlertTriangle
+  ChevronRight, 
+  ListFilter, 
+  CheckCircle2, 
+  Upload, 
+  FileSpreadsheet, 
+  FileCode, 
+  AlertTriangle 
 } from 'lucide-react';
 import { VocabWord, Category, CEFRLevel } from '@/types';
 import { SpeechService } from '@/lib/speech';
@@ -118,7 +113,19 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
           if (!Array.isArray(parsed)) {
             throw new Error('ไฟล์ JSON ต้องเป็น Array ของรายการคำศัพท์');
           }
-          importedWords = parsed.map((item: any) => ({
+          interface RawImportItem {
+            word?: string;
+            phonetic?: string;
+            partOfSpeech?: string;
+            meaningTh?: string;
+            meaningEn?: string;
+            exampleEn?: string;
+            exampleTh?: string;
+            category?: string;
+            level?: string;
+            tips?: string;
+          }
+          importedWords = (parsed as RawImportItem[]).map((item) => ({
             word: String(item.word || '').trim(),
             phonetic: String(item.phonetic || ''),
             partOfSpeech: item.partOfSpeech || 'noun',
@@ -182,8 +189,9 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
           setImportSuccessMessage(`คำศัพท์ทั้งหมด ${importedWords.length} คำ มีอยู่ในคลังเรียบร้อยแล้ว (ไม่มีคำซ้ำเพิ่มเข้ามา)`);
         }
 
-      } catch (err: any) {
-        setImportError(err.message || 'เกิดข้อผิดพลาดในการอ่านไฟล์');
+      } catch (err: unknown) {
+        const errorMsg = err instanceof Error ? err.message : 'เกิดข้อผิดพลาดในการอ่านไฟล์';
+        setImportError(errorMsg);
       }
     };
 
@@ -351,7 +359,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
           <select
             value={selectedCategory}
             onChange={(e) => {
-              setSelectedCategory(e.target.value as any);
+              setSelectedCategory(e.target.value as Category | 'all');
               setCurrentIndex(0);
             }}
             className="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
@@ -369,7 +377,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
           <select
             value={selectedLevel}
             onChange={(e) => {
-              setSelectedLevel(e.target.value as any);
+              setSelectedLevel(e.target.value as CEFRLevel | 'all');
               setCurrentIndex(0);
             }}
             className="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"

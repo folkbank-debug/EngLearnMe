@@ -6,11 +6,10 @@ import {
   Volume2, 
   CheckCircle2, 
   XCircle, 
-  Sparkles, 
   ArrowRight, 
   RotateCcw, 
-  Award,
-  Lightbulb
+  Award, 
+  Lightbulb 
 } from 'lucide-react';
 import { QuizQuestion } from '@/types';
 import { SpeechService } from '@/lib/speech';

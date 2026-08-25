@@ -1,16 +1,45 @@
 // Browser Web Speech API utility for Text-to-Speech and Speech-to-Text
 
-export class SpeechService {
-  private static synth: SpeechSynthesis | null = null;
-  private static recognition: any = null;
+interface IWindowSpeech extends Window {
+  SpeechRecognition?: new () => ISpeechRecognition;
+  webkitSpeechRecognition?: new () => ISpeechRecognition;
+}
 
+export interface ISpeechRecognition {
+  lang: string;
+  continuous: boolean;
+  interimResults: boolean;
+  maxAlternatives: number;
+  start: () => void;
+  stop: () => void;
+  abort: () => void;
+  onresult: ((event: ISpeechRecognitionEvent) => void) | null;
+  onerror: ((event: { error: string }) => void) | null;
+  onend: (() => void) | null;
+}
+
+export interface ISpeechRecognitionEvent {
+  resultIndex: number;
+  results: {
+    length: number;
+    [index: number]: {
+      isFinal: boolean;
+      [index: number]: {
+        transcript: string;
+      };
+    };
+  };
+}
+
+export class SpeechService {
   static isSpeechSynthesisSupported(): boolean {
     return typeof window !== 'undefined' && 'speechSynthesis' in window;
   }
 
   static isSpeechRecognitionSupported(): boolean {
     if (typeof window === 'undefined') return false;
-    return 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window;
+    const win = window as unknown as IWindowSpeech;
+    return Boolean(win.SpeechRecognition || win.webkitSpeechRecognition);
   }
 
   /**
@@ -58,21 +87,24 @@ export class SpeechService {
     onResult: (transcript: string, isFinal: boolean) => void,
     onError: (error: string) => void,
     onEnd: () => void
-  ) {
+  ): ISpeechRecognition | null {
     if (!this.isSpeechRecognitionSupported()) {
       onError('Speech Recognition is not supported on this browser (Chrome / Edge recommended)');
       return null;
     }
 
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    const recognition = new SpeechRecognition();
+    const win = window as unknown as IWindowSpeech;
+    const SpeechRecognitionClass = win.SpeechRecognition || win.webkitSpeechRecognition;
+    if (!SpeechRecognitionClass) return null;
+
+    const recognition = new SpeechRecognitionClass();
 
     recognition.lang = 'en-US';
     recognition.continuous = false;
     recognition.interimResults = true;
     recognition.maxAlternatives = 1;
 
-    recognition.onresult = (event: any) => {
+    recognition.onresult = (event: ISpeechRecognitionEvent) => {
       let interimTranscript = '';
       let finalTranscript = '';
 
@@ -92,7 +124,7 @@ export class SpeechService {
       }
     };
 
-    recognition.onerror = (event: any) => {
+    recognition.onerror = (event: { error: string }) => {
       onError(event.error || 'Speech recognition error occurred');
     };
 

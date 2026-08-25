@@ -5,12 +5,10 @@ import {
   BookOpen, 
   Volume2, 
   CheckCircle2, 
-  XCircle, 
   Clock, 
   Sparkles, 
-  ArrowLeft,
-  HelpCircle,
-  Award
+  ArrowLeft, 
+  HelpCircle 
 } from 'lucide-react';
 import { StoryItem } from '@/types';
 import { INITIAL_STORIES } from '@/data/storiesData';

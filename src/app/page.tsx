@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { DashboardView } from '@/components/dashboard/DashboardView';
@@ -16,17 +16,16 @@ import { INITIAL_QUIZZES } from '@/data/quizzesData';
 import { UserStats, VocabWord } from '@/types';
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<string>('dashboard');
-  const [stats, setStats] = useState<UserStats>(StorageService.getStats());
-  const [words, setWords] = useState<VocabWord[]>(StorageService.getVocabulary());
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
-  useEffect(() => {
-    setMounted(true);
-    setStats(StorageService.getStats());
-    setWords(StorageService.getVocabulary());
-  }, []);
+  const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const [stats, setStats] = useState<UserStats>(() => StorageService.getStats());
+  const [words, setWords] = useState<VocabWord[]>(() => StorageService.getVocabulary());
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   const handleAddXP = (amount: number) => {
     const updated = StorageService.addXP(amount);
@@ -44,7 +43,7 @@ export default function Home() {
     setWords(StorageService.getVocabulary());
   };
 
-  const handleCompleteQuiz = (score: number, total: number) => {
+  const handleCompleteQuiz = () => {
     const currentStats = StorageService.getStats();
     currentStats.quizzesCompleted += 1;
     StorageService.saveStats(currentStats);
@@ -70,7 +69,6 @@ export default function Home() {
       <Navbar
         stats={stats}
         onOpenSettings={() => setIsSettingsOpen(true)}
-        activeTab={activeTab}
         setActiveTab={setActiveTab}
       />
 

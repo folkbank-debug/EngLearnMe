@@ -7,14 +7,12 @@ import { UserStats } from '@/types';
 interface NavbarProps {
   stats: UserStats;
   onOpenSettings: () => void;
-  activeTab: string;
   setActiveTab: (tab: string) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   stats,
   onOpenSettings,
-  activeTab,
   setActiveTab
 }) => {
   return (

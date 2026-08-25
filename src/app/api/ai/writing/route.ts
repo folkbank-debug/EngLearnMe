@@ -97,9 +97,9 @@ Return ONLY the valid JSON object without any markdown wrapping.
       return NextResponse.json(fallback);
     }
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Writing API Route Error:', error);
-    const body = await req.json().catch(() => ({}));
+    const body = (await req.json().catch(() => ({}))) as { text?: string; tone?: string; targetLevel?: string };
     const fallback = generateSimulatedEvaluation(body.text || '', body.tone || 'business', body.targetLevel || 'B2');
     return NextResponse.json(fallback);
   }
@@ -113,14 +113,13 @@ function generateSimulatedEvaluation(
   const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
   
   // Calculate basic heuristics
-  const hasComma = text.includes(',');
   const hasPeriod = text.includes('.');
   const hasCapital = /^[A-Z]/.test(text.trim());
   
   let grammarScore = 80;
   let vocabScore = 78;
   let clarityScore = 82;
-  let toneScore = 85;
+  const toneScore = 85;
 
   const corrections: WritingEvaluationResult['corrections'] = [];
   const vocabSuggestions: WritingEvaluationResult['vocabSuggestions'] = [];
@@ -186,7 +185,7 @@ function generateSimulatedEvaluation(
 
   const overallScore = Math.min(96, Math.max(65, Math.round((grammarScore + vocabScore + clarityScore + toneScore) / 4)));
 
-  let cefrLevel: WritingEvaluationResult['cefrLevel'] = 'B1';
+  let cefrLevel: WritingEvaluationResult['cefrLevel'] = (targetLevel as WritingEvaluationResult['cefrLevel']) || 'B1';
   if (overallScore >= 90) cefrLevel = 'C1';
   else if (overallScore >= 80) cefrLevel = 'B2';
   else if (overallScore >= 70) cefrLevel = 'B1';

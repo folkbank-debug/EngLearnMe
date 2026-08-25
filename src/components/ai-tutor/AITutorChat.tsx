@@ -9,15 +9,11 @@ import {
   Volume2, 
   Sparkles, 
   RotateCcw, 
-  Lightbulb, 
-  CheckCircle2, 
-  AlertCircle,
-  Settings2,
-  HelpCircle
+  Settings2
 } from 'lucide-react';
 import { RoleplayScenario, ChatMessage } from '@/types';
 import { INITIAL_SCENARIOS } from '@/data/scenariosData';
-import { SpeechService } from '@/lib/speech';
+import { SpeechService, ISpeechRecognition } from '@/lib/speech';
 import { StorageService } from '@/lib/storage';
 
 interface AITutorChatProps {
@@ -25,40 +21,50 @@ interface AITutorChatProps {
   onOpenSettings: () => void;
 }
 
+let messageSeq = 0;
+function createMessageId(prefix: string): string {
+  messageSeq += 1;
+  return `${prefix}-${messageSeq}`;
+}
+
+function createInitialMessage(scenario: RoleplayScenario): ChatMessage {
+  return {
+    id: createMessageId(`ai-${scenario.id}`),
+    sender: 'ai',
+    text: scenario.initialAIMessage,
+    thaiTranslation: scenario.initialAIMessageTh,
+    audioAvailable: true,
+    timestamp: 0
+  };
+}
+
 export const AITutorChat: React.FC<AITutorChatProps> = ({
   onAddXP,
   onOpenSettings
 }) => {
   const [selectedScenario, setSelectedScenario] = useState<RoleplayScenario>(INITIAL_SCENARIOS[0]);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() => [createInitialMessage(INITIAL_SCENARIOS[0])]);
   const [inputText, setInputText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [showThaiTranslations, setShowThaiTranslations] = useState(true);
-  const [showSuggestedResponses, setShowSuggestedResponses] = useState(true);
+  const [showSuggestedResponses] = useState(true);
 
-  const recognizerRef = useRef<any>(null);
+  const recognizerRef = useRef<ISpeechRecognition | null>(null);
   const chatBottomRef = useRef<HTMLDivElement>(null);
-
-  // Initialize conversation with selected scenario
-  useEffect(() => {
-    resetConversation(selectedScenario);
-  }, [selectedScenario]);
 
   useEffect(() => {
     chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isLoading]);
 
-  const resetConversation = (scenario: RoleplayScenario) => {
-    const initialMsg: ChatMessage = {
-      id: `ai-${Date.now()}`,
-      sender: 'ai',
-      text: scenario.initialAIMessage,
-      thaiTranslation: scenario.initialAIMessageTh,
-      audioAvailable: true,
-      timestamp: Date.now()
-    };
-    setMessages([initialMsg]);
+  const handleSelectScenario = (scenario: RoleplayScenario) => {
+    setSelectedScenario(scenario);
+    setMessages([createInitialMessage(scenario)]);
+    setInputText('');
+  };
+
+  const handleResetConversation = () => {
+    setMessages([createInitialMessage(selectedScenario)]);
     setInputText('');
   };
 
@@ -67,10 +73,10 @@ export const AITutorChat: React.FC<AITutorChatProps> = ({
     if (!textToSend || isLoading) return;
 
     const userMsg: ChatMessage = {
-      id: `user-${Date.now()}`,
+      id: createMessageId('user'),
       sender: 'user',
       text: textToSend,
-      timestamp: Date.now()
+      timestamp: 0
     };
 
     setMessages((prev) => [...prev, userMsg]);
@@ -93,13 +99,13 @@ export const AITutorChat: React.FC<AITutorChatProps> = ({
       const data = await res.json();
 
       const aiMsg: ChatMessage = {
-        id: `ai-${Date.now()}`,
+        id: createMessageId('ai'),
         sender: 'ai',
         text: data.replyEn || "I understand! Let's keep practicing.",
         thaiTranslation: data.replyTh || "",
         audioAvailable: true,
         grammarFeedback: data.feedback?.betterAlternative || data.feedback?.explanation ? data.feedback : undefined,
-        timestamp: Date.now()
+        timestamp: 0
       };
 
       setMessages((prev) => [...prev, aiMsg]);
@@ -110,16 +116,16 @@ export const AITutorChat: React.FC<AITutorChatProps> = ({
         SpeechService.speak(aiMsg.text);
       }
 
-    } catch (e) {
+    } catch (e: unknown) {
       console.error('Chat error:', e);
       setMessages((prev) => [
         ...prev,
         {
-          id: `ai-err-${Date.now()}`,
+          id: createMessageId('ai-err'),
           sender: 'ai',
           text: "That was great! Tell me more about what you'd like to do next.",
           thaiTranslation: "เยี่ยมมากครับ! เล่าให้ฟังหน่อยว่าอยากทำอะไรต่อไปดีครับ?",
-          timestamp: Date.now()
+          timestamp: 0
         }
       ]);
     } finally {
@@ -207,7 +213,7 @@ export const AITutorChat: React.FC<AITutorChatProps> = ({
           return (
             <button
               key={sc.id}
-              onClick={() => setSelectedScenario(sc)}
+              onClick={() => handleSelectScenario(sc)}
               className={`p-3.5 rounded-2xl border text-left transition-all ${
                 isSelected
                   ? 'bg-gradient-to-br from-violet-600 to-indigo-600 text-white border-violet-600 shadow-md shadow-violet-500/25 scale-102'
@@ -239,7 +245,7 @@ export const AITutorChat: React.FC<AITutorChatProps> = ({
             </div>
           </div>
           <button
-            onClick={() => resetConversation(selectedScenario)}
+            onClick={handleResetConversation}
             className="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             title="เริ่มบทสนทนานี้ใหม่"
           >

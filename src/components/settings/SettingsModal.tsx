@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   X, 
   Key, 
@@ -19,17 +19,13 @@ interface SettingsModalProps {
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
-  const [settings, setSettings] = useState<AppSettings>(StorageService.getSettings());
-  const [isSaved, setIsSaved] = useState(false);
-
-  useEffect(() => {
-    if (isOpen) {
-      setSettings(StorageService.getSettings());
-      setIsSaved(false);
-    }
-  }, [isOpen]);
-
   if (!isOpen) return null;
+  return <SettingsModalContent onClose={onClose} />;
+};
+
+const SettingsModalContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
+  const [settings, setSettings] = useState<AppSettings>(() => StorageService.getSettings());
+  const [isSaved, setIsSaved] = useState(false);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();

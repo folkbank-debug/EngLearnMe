@@ -8,7 +8,6 @@ export async function POST(req: Request) {
       scenarioTitle, 
       systemPrompt, 
       userMessage, 
-      conversationHistory = [], 
       customApiKey 
     } = body;
 
@@ -66,7 +65,7 @@ Only output the JSON object without markdown fences or extra text.
       });
     }
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Gemini API Route Error:', error);
     // Graceful fallback response on error
     return NextResponse.json({

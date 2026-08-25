@@ -4,26 +4,21 @@ import React, { useState } from 'react';
 import { 
   PenTool, 
   Sparkles, 
-  Send, 
-  RotateCcw, 
   Volume2, 
   Copy, 
   Check, 
-  BookOpen, 
   Award, 
   AlertCircle, 
   CheckCircle2, 
   TrendingUp, 
-  Layers, 
-  ArrowRight,
-  Lightbulb,
-  FileText,
-  Clock,
-  Settings2,
-  Trash2,
-  ChevronRight
+  ArrowRight, 
+  Lightbulb, 
+  FileText, 
+  Clock, 
+  Settings2, 
+  Trash2 
 } from 'lucide-react';
-import { WritingPrompt, WritingTone, CEFRLevel, WritingEvaluationResult, WritingSubmission } from '@/types';
+import { WritingPrompt, WritingTone, CEFRLevel, WritingEvaluationResult } from '@/types';
 import { INITIAL_WRITING_PROMPTS } from '@/data/writingPromptsData';
 import { SpeechService } from '@/lib/speech';
 import { StorageService } from '@/lib/storage';
@@ -43,9 +38,7 @@ export const WritingLab: React.FC<WritingLabProps> = ({ onAddXP, onOpenSettings 
   const [text, setText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [evaluation, setEvaluation] = useState<WritingEvaluationResult | null>(null);
-  const [activeDiffTab, setActiveDiffTab] = useState<'improved' | 'original'>('improved');
   const [copied, setCopied] = useState(false);
-  const [history, setHistory] = useState<WritingSubmission[]>([]);
 
   // Text statistics
   const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
@@ -110,19 +103,7 @@ export const WritingLab: React.FC<WritingLabProps> = ({ onAddXP, onOpenSettings 
         spread: 80,
         origin: { y: 0.7 }
       });
-
-      // Save to local history
-      const newSubmission: WritingSubmission = {
-        id: `sub-${Date.now()}`,
-        promptTitle: topic,
-        tone,
-        originalText: text,
-        evaluation: data,
-        timestamp: Date.now()
-      };
-      setHistory((prev) => [newSubmission, ...prev.slice(0, 9)]);
-
-    } catch (err) {
+    } catch (err: unknown) {
       console.error('Failed to evaluate text:', err);
     } finally {
       setIsLoading(false);

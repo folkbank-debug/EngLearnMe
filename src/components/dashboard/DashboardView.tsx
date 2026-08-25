@@ -3,7 +3,6 @@
 import React from 'react';
 import { 
   Flame, 
-  Zap, 
   Layers, 
   HelpCircle, 
   BotMessageSquare, 
